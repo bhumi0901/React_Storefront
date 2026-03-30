@@ -3,15 +3,16 @@ import ReactDOM from "react-dom/client";
 import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
 import { CartProvider } from "./context/CartContext";
 import App from "./App";
-import Header from "./components/Header";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ChakraProvider value={defaultSystem}>
-      <CartProvider>
-        <Header />
-        <App />
-      </CartProvider>
+      <ErrorBoundary>
+        <CartProvider>
+          <App />
+        </CartProvider>
+      </ErrorBoundary>
     </ChakraProvider>
   </React.StrictMode>,
 );

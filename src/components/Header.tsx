@@ -18,13 +18,7 @@ const Header = () => {
         zIndex="1000"
       >
         <Flex align="center" justify="space-between" maxW="1200px" mx="auto">
-          {/* Logo */}
-          <Text
-            fontSize="xl"
-            fontWeight="bold"
-            cursor="pointer"
-            //   onClick={() => navigate("/")}
-          >
+          <Text fontSize="xl" fontWeight="bold" cursor="pointer">
             React Storefront
           </Text>
 

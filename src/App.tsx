@@ -1,24 +1,30 @@
-// import { Container } from "@chakra-ui/react";
-// import Header from "./components/Header";
-
-// function App() {
-//   return (
-//     <Container maxW="100%" px={0}>
-//       <Header cartCount={1} />
-//     </Container>
-//   );
-// }
-
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ProductList from "./pages/ProductList";
 import ProductDetail from "./pages/ProductDetail";
+import Header from "./components/Header";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 function App() {
   return (
     <BrowserRouter>
+      <Header />
       <Routes>
-        <Route path="/" element={<ProductList />} />
-        <Route path="/product/:product_id" element={<ProductDetail />} />
+        <Route
+          path="/"
+          element={
+            <ErrorBoundary>
+              <ProductList />
+            </ErrorBoundary>
+          }
+        />
+        <Route
+          path="/product/:product_id"
+          element={
+            <ErrorBoundary>
+              <ProductDetail />
+            </ErrorBoundary>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );

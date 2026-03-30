@@ -12,7 +12,6 @@ import {
   Badge,
   InputGroup,
 } from "@chakra-ui/react";
-// import { SearchIcon } from "@chakra-ui/icons";
 import { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
@@ -65,11 +64,11 @@ const ProductList = () => {
     }
 
     if (sort === "low-high") {
-      result.sort((a, b) => a.price - b.price);
+      result = [...result].sort((a, b) => a.price - b.price);
     }
 
     if (sort === "high-low") {
-      result.sort((a, b) => b.price - a.price);
+      result = [...result].sort((a, b) => b.price - a.price);
     }
 
     return result;
